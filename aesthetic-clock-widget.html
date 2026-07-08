@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watercolor Sky Clock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF6EC;
+    --paper-edge: #F2EADA;
+    --sage: #8FAE8B;
+    --sage-deep: #5F7D5C;
+    --sky: #AFCFE0;
+    --sky-pale: #E6F1F5;
+    --terracotta: #E3A76F;
+    --ink: #4A4032;
+    --ink-soft: #9C917C;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--paper);
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    padding: 28px 16px;
+  }
+
+  .clock-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    background: var(--paper);
+    box-shadow: 0 12px 40px rgba(74, 64, 50, 0.14), 0 2px 8px rgba(74,64,50,0.06);
+    border: 1px solid var(--paper-edge);
+    overflow: hidden;
+  }
+
+  /* ---------- sky strip ---------- */
+  .sky-strip {
+    position: relative;
+    width: 100%;
+    height: 132px;
+    overflow: hidden;
+    transition: background 1s linear;
+  }
+
+  .sky-strip svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .arc-guide {
+    fill: none;
+    stroke: rgba(255,255,255,0.4);
+    stroke-width: 1.4;
+    stroke-dasharray: 1.5 7;
+  }
+
+  .hill-back { fill: #A9C6A1; opacity: 0.75; }
+  .hill-front { fill: var(--sage-deep); opacity: 0.9; }
+
+  .cloud { fill: #ffffff; opacity: 0.75; filter: blur(1px); }
+  .cloud--1 { animation: driftCloud 46s linear infinite; }
+  .cloud--2 { animation: driftCloud 60s linear infinite; animation-delay: -20s; }
+  .cloud--3 { animation: driftCloud 38s linear infinite; animation-delay: -8s; }
+
+  @keyframes driftCloud {
+    0%   { transform: translateX(-60px); }
+    100% { transform: translateX(460px); }
+  }
+
+  .star { fill: #FFF8E1; opacity: 0; transition: opacity 1s ease; }
+  .sky-strip.is-night .star { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.15; } 50% { opacity: 0.95; } }
+
+  .bird { opacity: 0; transition: opacity 1s ease; }
+  .sky-strip.is-day .bird { opacity: 0.55; }
+  .bird path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+  .bird--1 { animation: flyAcross 22s linear infinite; }
+  .bird--2 { animation: flyAcross 28s linear infinite; animation-delay: -12s; }
+  @keyframes flyAcross {
+    0%   { transform: translate(-40px, 30px); }
+    50%  { transform: translate(220px, 10px); }
+    100% { transform: translate(460px, 26px); }
+  }
+
+  .firefly { opacity: 0; transition: opacity 1s ease; }
+  .sky-strip.is-night .firefly { animation: fireflyFloat 5s ease-in-out infinite; opacity: 0.9; }
+  .firefly circle { fill: #F6D98A; filter: drop-shadow(0 0 3px #F6D98A); }
+  .firefly--1 { animation-delay: 0s; }
+  .firefly--2 { animation-delay: -1.6s; }
+  .firefly--3 { animation-delay: -3s; }
+  .firefly--4 { animation-delay: -2.2s; }
+  @keyframes fireflyFloat {
+    0%, 100% { transform: translate(0,0); opacity: 0.3; }
+    50% { transform: translate(6px, -8px); opacity: 1; }
+  }
+
+  .bob { animation: bob 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .celestial-symbol { font-size: 13px; text-anchor: middle; dominant-baseline: middle; }
+
+  /* ---------- content ---------- */
+  .content {
+    position: relative;
+    padding: 20px 30px 22px;
+    text-align: center;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 12px;
+    opacity: 0.3;
+    color: var(--terracotta);
+    animation: driftPetal linear infinite;
+    pointer-events: none;
+  }
+  .petal--1 { left: 12%; top: -6px; animation-duration: 13s; }
+  .petal--2 { right: 16%; top: -6px; animation-duration: 16s; animation-delay: 5s; }
+  @keyframes driftPetal {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.3; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(150px) translateX(14px) rotate(160deg); opacity: 0; }
+  }
+
+  .greeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose, var(--sage-deep));
+    font-weight: 600;
+    margin-top: 14px;
+  }
+
+  .greeting .icon { display: inline-block; animation: bob 3.2s ease-in-out infinite; }
+
+  .time-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 2px;
+  }
+
+  .time {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(42px, 12vw, 60px);
+    color: var(--ink);
+    line-height: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  .time .colon {
+    display: inline-block;
+    animation: blink 2s steps(1) infinite;
+    color: var(--terracotta);
+  }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+
+  .meridiem {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage-deep);
+    letter-spacing: 0.08em;
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+
+  .date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .seconds-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    animation: breathe 1s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%,100% { transform: scale(0.7); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
+
+  .grass-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 16px;
+    margin-top: 16px;
+  }
+
+  .blade {
+    width: 3px;
+    background: var(--sage);
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom center;
+    animation: sway 2.6s ease-in-out infinite;
+  }
+  .blade:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .blade:nth-child(2) { height: 15px; animation-delay: 0.3s; background: var(--sage-deep); }
+  .blade:nth-child(3) { height: 9px;  animation-delay: 0.6s; }
+  .blade:nth-child(4) { height: 14px; animation-delay: 0.15s; background: var(--sage-deep); }
+  .blade:nth-child(5) { height: 11px; animation-delay: 0.45s; }
+  .blade:nth-child(6) { height: 16px; animation-delay: 0.6s; background: var(--sage-deep); }
+  .blade:nth-child(7) { height: 10px; animation-delay: 0.3s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloud, .bird, .firefly, .bob, .greeting .icon, .blade, .time .colon, .petal, .seconds-dot {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="clock-card">
+
+    <div class="sky-strip" id="skyStrip">
+      <svg viewBox="0 0 400 132" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FDECC0" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#FDECC0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- stars -->
+        <g class="stars">
+          <circle class="star" cx="40" cy="24" r="1.4"/>
+          <circle class="star" cx="90" cy="14" r="1"/>
+          <circle class="star" cx="150" cy="30" r="1.6"/>
+          <circle class="star" cx="230" cy="16" r="1.1"/>
+          <circle class="star" cx="290" cy="28" r="1.4"/>
+          <circle class="star" cx="350" cy="18" r="1"/>
+          <circle class="star" cx="370" cy="40" r="1.3"/>
+          <circle class="star" cx="60" cy="46" r="1"/>
+        </g>
+
+        <!-- clouds -->
+        <ellipse class="cloud cloud--1" cx="60" cy="34" rx="26" ry="9"/>
+        <ellipse class="cloud cloud--1" cx="82" cy="30" rx="18" ry="7"/>
+        <ellipse class="cloud cloud--2" cx="220" cy="20" rx="22" ry="8"/>
+        <ellipse class="cloud cloud--2" cx="240" cy="24" rx="16" ry="6"/>
+        <ellipse class="cloud cloud--3" cx="330" cy="40" rx="20" ry="7"/>
+
+        <!-- birds -->
+        <g class="bird bird--1"><path d="M0 6 Q5 0 10 6 Q15 0 20 6"/></g>
+        <g class="bird bird--2"><path d="M0 5 Q4 0 8 5 Q12 0 16 5"/></g>
+
+        <!-- sun/moon path -->
+        <path id="arcPath" class="arc-guide" d="M 20 112 Q 200 6 380 112"/>
+
+        <!-- celestial body -->
+        <g id="celestialGroup">
+          <g class="bob">
+            <circle r="22" fill="url(#glowGrad)"/>
+            <circle id="celestialBody" r="9" fill="#FDECC0" stroke="#E3A76F" stroke-width="1"/>
+            <text id="celestialSymbol" class="celestial-symbol" y="1">☀</text>
+          </g>
+        </g>
+
+        <!-- fireflies -->
+        <g class="firefly firefly--1" transform="translate(70,104)"><circle r="2"/></g>
+        <g class="firefly firefly--2" transform="translate(150,112)"><circle r="1.6"/></g>
+        <g class="firefly firefly--3" transform="translate(260,106)"><circle r="2"/></g>
+        <g class="firefly firefly--4" transform="translate(320,114)"><circle r="1.6"/></g>
+
+        <!-- hills -->
+        <path class="hill-back" d="M0 132 Q60 92 130 104 Q200 88 270 102 Q340 92 400 106 L400 132 Z"/>
+        <path class="hill-front" d="M0 132 Q80 110 160 118 Q240 106 320 116 Q360 112 400 120 L400 132 Z"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      <span class="petal petal--1">✿</span>
+      <span class="petal petal--2">❀</span>
+
+      <div class="greeting" id="greeting"><span class="icon">🌸</span><span id="greetingText">Good day</span></div>
+
+      <div class="time-row">
+        <span class="time" id="time">09<span class="colon">:</span>41</span>
+        <span class="meridiem" id="meridiem">AM</span>
+      </div>
+
+      <div class="date-row">
+        <span id="date">Tuesday, July 7</span>
+        <span class="seconds-dot"></span>
+      </div>
+
+      <div class="grass-row">
+        <div class="blade"></div><div class="blade"></div><div class="blade"></div>
+        <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const skyStrip = document.getElementById('skyStrip');
+  const arcPath = document.getElementById('arcPath');
+  const celestialGroup = document.getElementById('celestialGroup');
+  const celestialSymbol = document.getElementById('celestialSymbol');
+  const timeEl = document.getElementById('time');
+  const meridiemEl = document.getElementById('meridiem');
+  const dateEl = document.getElementById('date');
+  const greetingTextEl = document.getElementById('greetingText');
+  const greetingIconEl = document.querySelector('.greeting .icon');
+
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const totalLen = arcPath.getTotalLength();
+
+  function pad(n) { return n.toString().padStart(2, '0'); }
+
+  // ---- sky color interpolation ----
+  const stops = [
+    { h: 0,  top: '#232244', bottom: '#3B3A5C' },
+    { h: 6,  top: '#F2A691', bottom: '#F6D9A0' },
+    { h: 12, top: '#9FC6E8', bottom: '#EAF4F8' },
+    { h: 18, top: '#C98BA0', bottom: '#E3A76F' },
+    { h: 24, top: '#232244', bottom: '#3B3A5C' }
+  ];
+
+  function hexToRgb(hex) {
+    const v = hex.replace('#','');
+    return [parseInt(v.substring(0,2),16), parseInt(v.substring(2,4),16), parseInt(v.substring(4,6),16)];
+  }
+  function rgbToHex(rgb) {
+    return '#' + rgb.map(c => Math.round(c).toString(16).padStart(2,'0')).join('');
+  }
+  function lerpColor(a, b, t) {
+    const ca = hexToRgb(a), cb = hexToRgb(b);
+    return rgbToHex(ca.map((c,i) => c + (cb[i]-c)*t));
+  }
+
+  function skyColorsFor(hourFrac) {
+    let i = 0;
+    while (i < stops.length - 2 && hourFrac >= stops[i+1].h) i++;
+    const a = stops[i], b = stops[i+1];
+    const t = (hourFrac - a.h) / (b.h - a.h);
+    return { top: lerpColor(a.top, b.top, t), bottom: lerpColor(a.bottom, b.bottom, t) };
+  }
+
+  function greetingFor(hour) {
+    if (hour < 5)  return { text: 'Good night', icon: '🌙' };
+    if (hour < 12) return { text: 'Good morning', icon: '🌸' };
+    if (hour < 17) return { text: 'Good afternoon', icon: '☀️' };
+    if (hour < 21) return { text: 'Good evening', icon: '🌷' };
+    return { text: 'Good night', icon: '🌙' };
+  }
+
+  function updateSky() {
+    const now = new Date();
+    const hour = now.getHours();
+    const minute = now.getMinutes();
+    const hourFrac = hour + minute/60;
+
+    const colors = skyColorsFor(hourFrac);
+    skyStrip.style.background = `linear-gradient(180deg, ${colors.top} 0%, ${colors.bottom} 100%)`;
+
+    const isDay = hour >= 6 && hour < 18;
+    skyStrip.classList.toggle('is-day', isDay);
+    skyStrip.classList.toggle('is-night', !isDay);
+
+    let localFrac;
+    if (isDay) {
+      localFrac = ((hour - 6) * 60 + minute) / (12 * 60);
+    } else {
+      const minutesSince6pm = ((hour - 18 + 24) % 24) * 60 + minute;
+      localFrac = minutesSince6pm / (12 * 60);
+    }
+    localFrac = Math.min(Math.max(localFrac, 0), 1);
+
+    const pt = arcPath.getPointAtLength(localFrac * totalLen);
+    celestialGroup.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+    celestialSymbol.textContent = isDay ? '☀' : '☾';
+
+    const g = greetingFor(hour);
+    greetingTextEl.textContent = g.text;
+    greetingIconEl.textContent = g.icon;
+  }
+
+  function updateTime() {
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const meridiem = hours >= 12 ? 'PM' : 'AM';
+    const displayHours = hours % 12 === 0 ? 12 : hours % 12;
+
+    timeEl.innerHTML = pad(displayHours) + '<span class="colon">:</span>' + pad(minutes);
+    meridiemEl.textContent = meridiem;
+    dateEl.textContent = dayNames[now.getDay()] + ', ' + monthNames[now.getMonth()] + ' ' + now.getDate();
+  }
+
+  updateSky();
+  updateTime();
+  setInterval(updateTime, 1000);
+  setInterval(updateSky, 30000);
+</script>
+
+</body>
+</html>
